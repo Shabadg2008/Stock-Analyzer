@@ -12,6 +12,11 @@ open = np.array(data["Open"]).flatten()
 ending_price = close[-1]
 starting_price = close[0]
 total_return = (ending_price - starting_price)/ starting_price * 100
+today = close[1:]
+previous = close[:-1]
+daily_return = (today-previous)/ previous * 100
+avg_daily_return = np.mean(daily_return)
+standard_deviation = np.std(daily_return)
 
 print("STOCK MARKET ANALZYER")
 print()
@@ -27,6 +32,11 @@ print(f"Highest Close: ${np.max(close):.2f}")
 print(f"Starting Price: ${starting_price:.2f}")
 print(f"Ending Price: ${ending_price:.2f}")
 print(f"Total Return: {total_return:.2f}%")
+print()
+print("Daily Performence")
+print()
+print(f"Average Daily Return: {avg_daily_return:.3f}%")
+print(f"Volatility: {standard_deviation:.3f}%")
 
 
 
