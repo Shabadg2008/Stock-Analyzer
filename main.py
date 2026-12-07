@@ -1,8 +1,9 @@
 import yfinance as yf
 import numpy as np
+import matplotlib.pyplot as pl
 
 stock = input("Enter Stock Ticker Symbol: \n")
-time = input("Enter Time Period(years): \n")
+time = input("Enter Time Period (years): \n")
 
 stock_ticker = yf.Ticker(stock)
 stock_info = stock_ticker.info
@@ -14,9 +15,17 @@ starting_price = close[0]
 total_return = (ending_price - starting_price)/ starting_price * 100
 today = close[1:]
 previous = close[:-1]
+date = data.index
 daily_return = (today-previous)/ previous * 100
 avg_daily_return = np.mean(daily_return)
 standard_deviation = np.std(daily_return)
+pl.title(f"{stock_info["longName"]}, {time} years")
+pl.plot(date, close)
+pl.xlabel('Month')
+pl.ylabel("Closing Price ($)")
+pl.grid()
+pl.show()
+
 
 print("STOCK MARKET ANALZYER")
 print()
