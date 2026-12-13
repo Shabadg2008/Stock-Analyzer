@@ -1,6 +1,7 @@
 import yfinance as yf
 import numpy as np
 import matplotlib.pyplot as pl
+import pandas as pd
 
 stock = input("Enter Stock Ticker Symbol: \n")
 time = input("Enter Time Period (years): \n")
@@ -19,10 +20,15 @@ date = data.index
 daily_return = (today-previous)/ previous * 100
 avg_daily_return = np.mean(daily_return)
 standard_deviation = np.std(daily_return)
+thirty_average = data["Close"].rolling(window = 30).mean()
+ninety_average = data["Close"].rolling(window = 90).mean()
 pl.title(f"{stock_info["longName"]}, {time} years")
-pl.plot(date, close)
+pl.plot(date, close, label = "Closing Price")
+pl.plot(date, thirty_average, label = "30-Day Avg")
+pl.plot(date, ninety_average, label = "90-Day Avg")
 pl.xlabel('Month')
 pl.ylabel("Closing Price ($)")
+pl.legend()
 pl.grid()
 pl.show()
 
