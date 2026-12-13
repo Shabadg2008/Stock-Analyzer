@@ -31,7 +31,26 @@ pl.ylabel("Closing Price ($)")
 pl.legend()
 pl.grid()
 pl.show()
-
+if len(data) <= 90:
+    trend = "Not enough Data"
+    crossover = "Not enough Data"
+else:
+    tdy_thirty = thirty_average.iloc[-1, 0]
+    tdy_ninety = ninety_average.iloc[-1, 0]
+    yesterday_thirty = thirty_average.iloc[-2,0]
+    yesterday_ninety = ninety_average.iloc[-2,0]
+    if tdy_thirty > tdy_ninety:
+        trend = "Bullish"
+    elif tdy_thirty < tdy_ninety:
+        trend = "Bearish"
+    else:
+        trend = "Netural"
+    if tdy_thirty > tdy_ninety and yesterday_thirty <= yesterday_ninety:
+        crossover = "Bullish"
+    elif yesterday_thirty >= yesterday_ninety and tdy_ninety > tdy_thirty:
+        crossover = "Bearish"
+    else:
+        crossover = "None"
 
 print("STOCK MARKET ANALZYER")
 print()
@@ -52,6 +71,9 @@ print("Daily Performence")
 print()
 print(f"Average Daily Return: {avg_daily_return:.3f}%")
 print(f"Volatility: {standard_deviation:.3f}%")
+print(f"Trend: {trend}")
+print(f"Recent Crossover: {crossover}")
+
 
 
 
