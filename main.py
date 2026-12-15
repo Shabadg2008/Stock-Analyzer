@@ -1,7 +1,7 @@
 import yfinance as yf
 import numpy as np
 import matplotlib.pyplot as pl
-import pandas as pd
+import math
 
 stock = input("Enter Stock Ticker Symbol: \n")
 time = input("Enter Time Period (years): \n")
@@ -9,8 +9,13 @@ time = input("Enter Time Period (years): \n")
 stock_ticker = yf.Ticker(stock)
 stock_info = stock_ticker.info
 data = yf.download(stock, period = f"{time}y")
+sp500 = yf.download("^GSPC", period = f"{time}y")
 close = np.array(data["Close"]).flatten()
 open = np.array(data["Open"]).flatten()
+sp_open = np.array(sp500["Open"]).flatten()
+sp_close = np.array(sp500["Close"]).flatten()
+sp_ending = sp_close[-1]
+sp_starting = sp_close[0]
 ending_price = close[-1]
 starting_price = close[0]
 total_return = (ending_price - starting_price)/ starting_price * 100
@@ -18,10 +23,12 @@ today = close[1:]
 previous = close[:-1]
 date = data.index
 daily_return = (today-previous)/ previous * 100
+sp_return = (sp_ending - sp_starting)/sp_starting * 100
 avg_daily_return = np.mean(daily_return)
 standard_deviation = np.std(daily_return)
 thirty_average = data["Close"].rolling(window = 30).mean()
 ninety_average = data["Close"].rolling(window = 90).mean()
+annual_volitality = standard_deviation * math.sqrt(252)
 pl.title(f"{stock_info["longName"]}, {time} years")
 pl.plot(date, close, label = "Closing Price")
 pl.plot(date, thirty_average, label = "30-Day Avg")
@@ -51,6 +58,12 @@ else:
         crossover = "Bearish"
     else:
         crossover = "None"
+if total_return > sp_return:
+    Performence = "Ourperformed the S&P 500 during given time frame"
+elif total_return < sp_return:
+    Performence = "Underperformed te S&P 500 during given time frame"
+elif total_return == sp_return:
+    Performence = "Matched the S&P 500 during the given time frame"
 
 print("STOCK MARKET ANALZYER")
 print()
@@ -73,6 +86,10 @@ print(f"Average Daily Return: {avg_daily_return:.3f}%")
 print(f"Volatility: {standard_deviation:.3f}%")
 print(f"Trend: {trend}")
 print(f"Recent Crossover: {crossover}")
+print(f"Annual Volatility: {annual_volitality}%")
+print(f"Stock Return: {total_return}%")
+print(f"S&P 500 Return: {sp_return}%")
+print(Performence)
 
 
 
